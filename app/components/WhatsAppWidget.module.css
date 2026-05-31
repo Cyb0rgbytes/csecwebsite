@@ -1,0 +1,174 @@
+.widgetWrapper {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  z-index: 9999;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 102, 0.6));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.widgetWrapper:hover {
+  filter: drop-shadow(4px 4px 0 rgba(255, 0, 60, 0.8)) drop-shadow(-4px -4px 0 rgba(0, 230, 246, 0.8));
+  transform: scale(1.05);
+  animation: box-jitter 0.2s infinite;
+}
+
+.whatsappFloat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  background: transparent;
+  color: #00ff66;
+  text-decoration: none;
+  cursor: pointer;
+  /* Cyberpunk cut corner shape */
+  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+}
+
+/* Neon border */
+.whatsappFloat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #00ff66;
+  z-index: 0;
+  transition: background 0.3s ease;
+}
+
+/* Dark inner background */
+.whatsappFloat::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  background: #0a0a0a;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  z-index: 1;
+  transition: background 0.3s ease;
+}
+
+.widgetWrapper:hover .whatsappFloat::after {
+  background: #000;
+}
+
+.widgetWrapper:hover .whatsappFloat::before {
+  background: #fff; /* Flash white border on hover */
+}
+
+/* Icon */
+.whatsappIcon {
+  width: 32px;
+  height: 32px;
+  position: relative;
+  z-index: 5;
+  color: #00ff66;
+  transition: transform 0.2s ease, filter 0.2s ease, color 0.3s ease;
+}
+
+.widgetWrapper:hover .whatsappIcon {
+  color: #fff;
+  animation: chromatic-glitch 0.1s infinite alternate;
+}
+
+/* Scanlines */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 50%,
+    rgba(0, 255, 102, 0.1) 50%,
+    rgba(0, 255, 102, 0.1) 100%
+  );
+  background-size: 100% 4px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.widgetWrapper:hover .scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+}
+
+/* Glitch layers */
+.glitchLayers {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+}
+
+.glitchLayer {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 255, 102, 0.2);
+  opacity: 0;
+}
+
+.widgetWrapper:hover .glitchLayer {
+  animation: glitch-flash 0.2s infinite;
+}
+
+@keyframes glitch-flash {
+  0% { opacity: 0; transform: translateY(0) skewX(0); }
+  25% { opacity: 0.8; transform: translateY(5px) skewX(10deg); background: rgba(255, 0, 60, 0.4); }
+  50% { opacity: 0; transform: translateY(-5px) skewX(-10deg); }
+  75% { opacity: 0.8; transform: translateY(-2px) skewX(5deg); background: rgba(0, 230, 246, 0.4); }
+  100% { opacity: 0; transform: translateY(0) skewX(0); }
+}
+
+@keyframes chromatic-glitch {
+  0% { 
+    filter: drop-shadow(2px 2px 0 #ff003c) drop-shadow(-2px -2px 0 #00e6f6); 
+    transform: scale(1.15) translate(1px, 1px); 
+  }
+  50% {
+    filter: none;
+    transform: scale(1.15) translate(0, 0); 
+  }
+  100% { 
+    filter: drop-shadow(-2px -2px 0 #ff003c) drop-shadow(2px 2px 0 #00e6f6); 
+    transform: scale(1.15) translate(-1px, -1px); 
+  }
+}
+
+@keyframes box-jitter {
+  0% { transform: translate(0, 0) scale(1.05); }
+  20% { transform: translate(-2px, 1px) scale(1.05); }
+  40% { transform: translate(1px, -1px) scale(1.05); }
+  60% { transform: translate(-1px, 2px) scale(1.05); }
+  80% { transform: translate(2px, -2px) scale(1.05); }
+  100% { transform: translate(0, 0) scale(1.05); }
+}
+
+@media (max-width: 768px) {
+  .widgetWrapper {
+    bottom: 20px;
+    right: 20px;
+  }
+  .whatsappFloat {
+    width: 50px;
+    height: 50px;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  .whatsappFloat::after {
+    clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  }
+  .glitchLayers {
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  .whatsappIcon {
+    width: 26px;
+    height: 26px;
+  }
+}

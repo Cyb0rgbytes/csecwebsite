@@ -1,4 +1,5 @@
 import "./globals.css";
+import WhatsAppWidget from "./components/WhatsAppWidget";
 
 export const metadata = {
   title: "CSECNIX — Cybersecurity Solutions & Consulting | Abu Dhabi, UAE",
@@ -88,7 +89,12 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <div className="global-glitch-wrapper">
+          {children}
+        </div>
+        <WhatsAppWidget />
+      </body>
     </html>
   );
 }
